@@ -55,3 +55,19 @@ output "page_rule_targets_to_ids" {
     if length(local.page_rules) > 0
   }
 }
+
+output "load_balancers" {
+  value = local.load_balancers
+}
+
+output "lb_pools" {
+  value = local.lb_pools
+}
+
+output "rulesets" {
+  value = local.rulesets
+}
+
+output "create_acm" {
+  value = var.create_acm
+}

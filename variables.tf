@@ -89,6 +89,15 @@ variable "argo_smart_routing_enabled" {
   default     = true
 }
 
+
+variable "custom_hostname_fallback_origin" {
+  description = "Cloudflare custom hostname fallback origins"
+  type = list(object({
+    origin = string
+  }))
+  default = []
+}
+
 variable "healthchecks" {
   type        = list(any)
   default     = null
@@ -107,4 +116,46 @@ variable "page_rules" {
   The values of map is fully compliant with `cloudflare_page_rule` resource.
   To get more info see https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/cloudflare_page_rule
   DOC
+}
+
+variable "settings" {
+  type    = list(any)
+  default = null
+}
+
+variable "load_balancers" {
+  type    = list(any)
+  default = null
+}
+
+variable "argo" {
+  type    = list(any)
+  default = null
+}
+variable "cache_reserve" {
+  type    = list(any)
+  default = null
+}
+
+variable "r2_bucket" {
+  type    = list(any)
+  default = null
+}
+
+variable "cloudflare_lists" {
+  description = "Map of ip lists"
+  type        = any
+  default     = null
+}
+
+variable "rulesets" {
+  type    = any
+  default = null
+}
+
+variable "create_acm" {
+  type        = bool
+  description = "Need to create acm for this domain or not"
+  default     = false
+
 }
